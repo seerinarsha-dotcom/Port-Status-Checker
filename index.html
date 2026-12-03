@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Port Status Checker</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 520px; margin: 60px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 26px; }
+    input[type=number] { width: 100%; padding: 10px; font-size: 16px; box-sizing: border-box; }
+    button { margin-top: 12px; padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    .note { color: #666; font-size: 13px; }
+    .result { margin-top: 28px; padding: 16px; border-radius: 8px; background: #f5f7fa; }
+    .OPEN { color: #27ae60; }
+    .CLOSED { color: #c0392b; }
+    .FILTERED { color: #e67e22; }
+    .error { color: #c0392b; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Port Status Checker</h1>
+  <p class="note">Checks ports on this computer only.</p>
+
+  <form method="POST" action="/" autocomplete="off">
+    <input type="number" name="port" min="1" max="65535" placeholder="Enter a port (1-65535)" required>
+    <button type="submit">Check</button>
+  </form>
+
+  {% if error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  {% if result %}
+    {% set state = result.status.split(" ")[0] %}
+    <div class="result">
+      <p>Port {{ result.port }} on this computer is
+        <strong class="{{ state }}">{{ result.status }}</strong>.</p>
+    </div>
+  {% endif %}
+</body>
+</html>
